@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh 6529 validator map data
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=2min
+RandomizedDelaySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

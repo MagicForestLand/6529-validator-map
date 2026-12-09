@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Standalone public demo of the 6529 Validator Map">
+  <title>6529 Validator Map · Public Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/validator-map.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <nav class="demo-bar" aria-label="Demo information">
+    <span><strong>Public demo snapshot</strong><span id="snapshot-date"> · loading date</span> · not live</span>
+    <span class="demo-links">
+      <a href="https://github.com/MagicForestLand/6529-validator-map">View source</a>
+      <a href="https://6529.magicforest.land/#map">Live integration</a>
+    </span>
+  </nav>
+  <main id="map"></main>
+  <script type="module">
+    import { createValidatorMap } from './src/validator-map.js';
+
+    const response = await fetch('./network-map.json');
+    if (!response.ok) throw new Error(`Demo snapshot unavailable (${response.status})`);
+    const data = await response.json();
+    const generated = new Date(data.generated_at);
+    document.querySelector('#snapshot-date').textContent = ` · ${generated.toLocaleDateString('en-GB', {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+    })}`;
+
+    createValidatorMap(document.querySelector('#map'), {
+      data,
+      maxAgeMs: Infinity,
+      validatorLabel: 'Demo validator',
+      kicker: '6529 NETWORK · PUBLIC DEMO SNAPSHOT',
+      heading: 'Everyone is welcome to the decentralized party ⌐◨-◨'
+    });
+  </script>
+</body>
+</html>

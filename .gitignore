@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+dist/
+.DS_Store
+*.env
+!exporter/config.example.env
+__pycache__/
+*.pyc

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+  <title id="title">Three steps to embed the map</title><desc id="desc">Add CSS and JavaScript, point the component at aggregate JSON, and render it.</desc>
+  <rect width="1200" height="250" rx="24" fill="#070a09"/>
+  <g font-family="Inter,system-ui,sans-serif">
+    <text x="48" y="52" fill="#f3f6f4" font-size="25" font-weight="650">Embed in three small steps</text>
+    <g transform="translate(48 82)"><circle cx="24" cy="24" r="24" fill="#61ce8b"/><text x="24" y="31" text-anchor="middle" fill="#061009" font-size="18" font-weight="750">1</text><text x="64" y="20" fill="#f3f6f4" font-size="17" font-weight="650">Import</text><text x="64" y="47" fill="#929b96" font-size="14">CSS + ES module</text></g>
+    <path d="M288 106h110" stroke="#354039" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(470 82)"><circle cx="24" cy="24" r="24" fill="#61ce8b"/><text x="24" y="31" text-anchor="middle" fill="#061009" font-size="18" font-weight="750">2</text><text x="64" y="20" fill="#f3f6f4" font-size="17" font-weight="650">Connect</text><text x="64" y="47" fill="#929b96" font-size="14">Set dataUrl or pass data</text></g>
+    <path d="M738 106h110" stroke="#354039" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(900 82)"><circle cx="24" cy="24" r="24" fill="#61ce8b"/><text x="24" y="31" text-anchor="middle" fill="#061009" font-size="18" font-weight="750">3</text><text x="64" y="20" fill="#f3f6f4" font-size="17" font-weight="650">Render</text><text x="64" y="47" fill="#929b96" font-size="14">One root element</text></g>
+    <rect x="48" y="165" width="1104" height="50" rx="10" fill="#0c0f0e" stroke="#29312d"/><text x="70" y="196" fill="#cbd1ce" font-family="ui-monospace,SFMono-Regular,monospace" font-size="14">createValidatorMap(document.querySelector('#map'), { dataUrl: '/network-map.json' });</text>
+  </g>
+</svg>

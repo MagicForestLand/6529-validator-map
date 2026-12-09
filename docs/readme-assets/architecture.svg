@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">6529 Validator Map architecture</title><desc id="desc">A local validator feeds a privacy exporter, which writes aggregate JSON consumed by the browser map.</desc>
+  <rect width="1200" height="320" rx="24" fill="#070a09"/>
+  <g font-family="Inter,system-ui,sans-serif">
+    <text x="52" y="58" fill="#61ce8b" font-size="14" font-weight="700" letter-spacing="2">LOCAL-FIRST DATA FLOW</text>
+    <text x="52" y="92" fill="#f3f6f4" font-size="25" font-weight="650">Raw validator details never reach the browser.</text>
+    <g transform="translate(52 132)"><rect width="250" height="126" rx="15" fill="#0c0f0e" stroke="#29312d"/><circle cx="33" cy="36" r="8" fill="#61ce8b"/><text x="54" y="43" fill="#f3f6f4" font-size="19" font-weight="650">Connected validator</text><text x="25" y="79" fill="#929b96" font-size="14">Read-only localhost APIs</text><text x="25" y="103" fill="#69736e" font-size="13">roster · votes · blocks · signing</text></g>
+    <path d="M322 195h86" stroke="#53615a" stroke-width="2"/><path d="m398 187 12 8-12 8" fill="none" stroke="#61ce8b" stroke-width="2"/>
+    <g transform="translate(430 132)"><rect width="250" height="126" rx="15" fill="#0c0f0e" stroke="#29312d"/><text x="25" y="43" fill="#f3f6f4" font-size="19" font-weight="650">Privacy exporter</text><text x="25" y="79" fill="#929b96" font-size="14">Validates and aggregates</text><text x="25" y="103" fill="#69736e" font-size="13">no wallets · no IPs · no key IDs</text></g>
+    <path d="M700 195h86" stroke="#53615a" stroke-width="2"/><path d="m776 187 12 8-12 8" fill="none" stroke="#61ce8b" stroke-width="2"/>
+    <g transform="translate(808 132)"><rect width="340" height="126" rx="15" fill="#0c0f0e" stroke="#29312d"/><text x="25" y="43" fill="#f3f6f4" font-size="19" font-weight="650">Static JSON → map component</text><text x="25" y="79" fill="#929b96" font-size="14">Serve from any ordinary web server</text><text x="25" y="103" fill="#69736e" font-size="13">validators · TDH · participation · signing</text></g>
+  </g>
+</svg>

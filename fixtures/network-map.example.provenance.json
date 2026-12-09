@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "file": "network-map.example.json",
+  "sha256": "43d5c5dbe366a0900c9025fc83a1388fe96317baa54aec0619a0aa0b41b576af",
+  "generated_at": "2026-12-09T06:02:31.154404+00:00",
+  "cycle_day": 20796,
+  "accounts": 368,
+  "machines": 398,
+  "timeline_first_day": 20765,
+  "timeline_latest_day": 20796,
+  "sources": [
+    "connected_6529_validator",
+    "casa_nua_6529_network_data",
+    "6529lfg_historical_fallback"
+  ],
+  "purpose": "sanitized_enriched_demo_snapshot",
+  "not_live_data": true
+}

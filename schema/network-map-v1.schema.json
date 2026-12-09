@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MagicForestLand/6529-validator-map/blob/main/schema/network-map-v1.schema.json",
+  "title": "6529 validator network map",
+  "description": "Privacy-preserving aggregate payload consumed by the 6529 Validator Map component. Cross-field totals are additionally verified at runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format", "source", "generated_at", "cycle_day", "accounts", "machines",
+    "machines_declared", "countries_declared", "countries", "country_totals",
+    "total_weight", "declared_weight", "continents", "unknown",
+    "local_validator", "machine_weights"
+  ],
+  "properties": {
+    "format": { "const": 1 },
+    "source": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "cycle_day": { "type": "integer", "minimum": 15001, "maximum": 100000 },
+    "accounts": { "type": "integer", "minimum": 1 },
+    "machines": { "type": "integer", "minimum": 1, "maximum": 10000 },
+    "machines_declared": { "$ref": "#/$defs/unsigned" },
+    "countries_declared": { "$ref": "#/$defs/unsigned" },
+    "countries": { "$ref": "#/$defs/unsigned" },
+    "country_totals": { "type": "array", "items": { "$ref": "#/$defs/countryTotal" } },
+    "total_weight": { "type": "integer", "minimum": 1 },
+    "declared_weight": { "$ref": "#/$defs/unsigned" },
+    "continents": {
+      "type": "array", "minItems": 6, "maxItems": 6,
+      "items": { "$ref": "#/$defs/continentTotal" }
+    },
+    "unknown": { "$ref": "#/$defs/count" },
+    "local_validator": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/localValidator" }] },
+    "machine_weights": { "$ref": "#/$defs/machineWeights" },
+    "timeline": { "$ref": "#/$defs/timeline" },
+    "activity": { "$ref": "#/$defs/activityMetric" },
+    "signing": { "$ref": "#/$defs/signingMetric" }
+  },
+  "$defs": {
+    "unsigned": { "type": "integer", "minimum": 0 },
+    "basisPoints": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "continent": { "enum": ["AFRICA", "ASIA", "EUROPE", "NORTH_AMERICA", "OCEANIA", "SOUTH_AMERICA"] },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "count": {
+      "type": "object", "additionalProperties": false,
+      "required": ["machines", "weight"],
+      "properties": {
+        "machines": { "$ref": "#/$defs/unsigned" },
+        "weight": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "countryTotal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "machines", "weight"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "machines": { "$ref": "#/$defs/unsigned" },
+        "weight": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "continentTotal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "machines", "weight"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "machines": { "$ref": "#/$defs/unsigned" },
+        "weight": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "localValidator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "country", "continent"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[^\\u0000-\\u001F\\u007F]+$" },
+        "country": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/country" }] },
+        "continent": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/continent" }] }
+      }
+    },
+    "weightCountry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "weights"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "weights": { "type": "array", "items": { "$ref": "#/$defs/unsigned" } }
+      }
+    },
+    "weightContinent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "weights"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "weights": { "type": "array", "items": { "$ref": "#/$defs/unsigned" } }
+      }
+    },
+    "weightHome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["weight", "country", "continent"],
+      "properties": {
+        "weight": { "$ref": "#/$defs/unsigned" },
+        "country": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/country" }] },
+        "continent": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/continent" }] }
+      }
+    },
+    "machineWeights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minimum", "maximum", "countries", "continents", "unknown", "home"],
+      "properties": {
+        "minimum": { "$ref": "#/$defs/unsigned" },
+        "maximum": { "$ref": "#/$defs/unsigned" },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/weightCountry" } },
+        "continents": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/weightContinent" } },
+        "unknown": {
+          "type": "object", "additionalProperties": false, "required": ["weights"],
+          "properties": { "weights": { "type": "array", "items": { "$ref": "#/$defs/unsigned" } } }
+        },
+        "home": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/weightHome" }] }
+      }
+    },
+    "timelineCountry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "machines"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "machines": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "timelineContinent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "machines"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "machines": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "binaryCountryReadings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "readings": { "type": "array", "items": { "enum": [0, 10000] } }
+      }
+    },
+    "binaryContinentReadings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "readings": { "type": "array", "items": { "enum": [0, 10000] } }
+      }
+    },
+    "timelineSigning": {
+      "type": "object", "additionalProperties": false,
+      "required": ["signed", "not_signed", "average_basis_points", "countries", "continents", "unknown"],
+      "properties": {
+        "signed": { "$ref": "#/$defs/unsigned" },
+        "not_signed": { "$ref": "#/$defs/unsigned" },
+        "average_basis_points": { "$ref": "#/$defs/basisPoints" },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/binaryCountryReadings" } },
+        "continents": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/binaryContinentReadings" } },
+        "unknown": {
+          "type": "object", "additionalProperties": false, "required": ["readings"],
+          "properties": { "readings": { "type": "array", "items": { "enum": [0, 10000] } } }
+        }
+      }
+    },
+    "timelineSigningSummary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["signed", "not_signed", "average_basis_points", "signed_weight", "total_weight"],
+      "properties": {
+        "signed": { "$ref": "#/$defs/unsigned" },
+        "not_signed": { "$ref": "#/$defs/unsigned" },
+        "average_basis_points": { "$ref": "#/$defs/basisPoints" },
+        "signed_weight": { "$ref": "#/$defs/unsigned" },
+        "total_weight": { "$ref": "#/$defs/unsigned" }
+      }
+    },
+    "basisCountryReadings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/basisPoints" } }
+      }
+    },
+    "basisContinentReadings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/basisPoints" } }
+      }
+    },
+    "timelineActivity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minimum", "maximum", "average_basis_points", "countries", "continents", "unknown"],
+      "properties": {
+        "minimum": { "$ref": "#/$defs/basisPoints" },
+        "maximum": { "$ref": "#/$defs/basisPoints" },
+        "average_basis_points": { "$ref": "#/$defs/basisPoints" },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/basisCountryReadings" } },
+        "continents": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/basisContinentReadings" } },
+        "unknown": {
+          "type": "object", "additionalProperties": false, "required": ["readings"],
+          "properties": { "readings": { "type": "array", "items": { "$ref": "#/$defs/basisPoints" } } }
+        }
+      }
+    },
+    "timelineItem": {
+      "type": "object", "additionalProperties": false,
+      "required": ["day", "machines", "known", "countries", "continents", "unknown", "historical_unknown", "home", "coverage", "tdh", "signing", "signing_summary", "activity"],
+      "properties": {
+        "day": { "type": "integer", "minimum": 15001, "maximum": 100000 },
+        "machines": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/unsigned" }] },
+        "known": { "$ref": "#/$defs/unsigned" },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/timelineCountry" } },
+        "continents": { "type": "array", "items": { "$ref": "#/$defs/timelineContinent" } },
+        "unknown": { "$ref": "#/$defs/unsigned" },
+        "historical_unknown": { "$ref": "#/$defs/unsigned" },
+        "home": { "type": "boolean" },
+        "coverage": { "enum": ["none", "partial", "exact"] },
+        "tdh": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/machineWeights" }] },
+        "signing": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/timelineSigning" }] },
+        "signing_summary": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/timelineSigningSummary" }] },
+        "activity": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/timelineActivity" }] }
+      }
+    },
+    "timeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "first_day", "latest_day", "items"],
+      "properties": {
+        "source": { "const": "local_validator_with_public_roster_archive" },
+        "first_day": { "type": "integer", "minimum": 15001, "maximum": 100000 },
+        "latest_day": { "type": "integer", "minimum": 15001, "maximum": 100000 },
+        "items": { "type": "array", "minItems": 2, "maxItems": 400, "items": { "$ref": "#/$defs/timelineItem" } }
+      }
+    },
+    "signingReading": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "prefixItems": [
+        { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/basisPoints" }] },
+        { "$ref": "#/$defs/unsigned" },
+        { "$ref": "#/$defs/unsigned" }
+      ]
+    },
+    "activityReading": {
+      "type": "array", "minItems": 6, "maxItems": 6,
+      "prefixItems": [
+        { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/basisPoints" }] },
+        { "$ref": "#/$defs/unsigned" },
+        { "$ref": "#/$defs/unsigned" },
+        { "$ref": "#/$defs/unsigned" },
+        { "$ref": "#/$defs/unsigned" },
+        { "$ref": "#/$defs/unsigned" }
+      ]
+    },
+    "signingMetricCountry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/signingReading" } }
+      }
+    },
+    "activityMetricCountry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "continent", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/country" },
+        "continent": { "$ref": "#/$defs/continent" },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/activityReading" } }
+      }
+    },
+    "signingMetricContinent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/signingReading" } }
+      }
+    },
+    "activityMetricContinent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "name", "readings"],
+      "properties": {
+        "key": { "$ref": "#/$defs/continent" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/activityReading" } }
+      }
+    },
+    "signingMetricHome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reading", "country", "continent"],
+      "properties": {
+        "reading": { "$ref": "#/$defs/signingReading" },
+        "country": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/country" }] },
+        "continent": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/continent" }] }
+      }
+    },
+    "activityMetricHome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reading", "country", "continent"],
+      "properties": {
+        "reading": { "$ref": "#/$defs/activityReading" },
+        "country": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/country" }] },
+        "continent": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/continent" }] }
+      }
+    },
+    "signingMetric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["period", "minimum_samples", "tracked", "measured", "average_basis_points", "countries", "continents", "unknown", "home"],
+      "properties": {
+        "period": { "enum": ["history", "lifetime"] },
+        "minimum_samples": { "type": "integer", "minimum": 1 },
+        "tracked": { "$ref": "#/$defs/unsigned" },
+        "measured": { "$ref": "#/$defs/unsigned" },
+        "average_basis_points": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/basisPoints" }] },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/signingMetricCountry" } },
+        "continents": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/signingMetricContinent" } },
+        "unknown": {
+          "type": "object", "additionalProperties": false, "required": ["readings"],
+          "properties": { "readings": { "type": "array", "items": { "$ref": "#/$defs/signingReading" } } }
+        },
+        "home": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/signingMetricHome" }] }
+      }
+    },
+    "activityMetric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["period", "minimum_samples", "tracked", "measured", "average_basis_points", "countries", "continents", "unknown", "home", "kind", "source", "window_seconds", "sample_seconds"],
+      "properties": {
+        "period": { "enum": ["history", "lifetime"] },
+        "minimum_samples": { "type": "integer", "minimum": 1 },
+        "tracked": { "$ref": "#/$defs/unsigned" },
+        "measured": { "$ref": "#/$defs/unsigned" },
+        "average_basis_points": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/basisPoints" }] },
+        "countries": { "type": "array", "items": { "$ref": "#/$defs/activityMetricCountry" } },
+        "continents": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/activityMetricContinent" } },
+        "unknown": {
+          "type": "object", "additionalProperties": false, "required": ["readings"],
+          "properties": { "readings": { "type": "array", "items": { "$ref": "#/$defs/activityReading" } } }
+        },
+        "home": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/activityMetricHome" }] },
+        "kind": { "const": "chain_participation" },
+        "source": { "const": "local_validator" },
+        "window_seconds": { "const": 900 },
+        "sample_seconds": { "const": 120 }
+      }
+    }
+  }
+}

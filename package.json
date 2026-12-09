@@ -1,0 +1,24 @@
+{
+  "name": "@magicforestland/6529-validator-map",
+  "version": "0.1.0",
+  "description": "Privacy-preserving world map for the 6529 validator network",
+  "type": "module",
+  "license": "CC0-1.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/validator-map.js && node --check src/template.js && node --check geometry/network-geometry.js && node scripts/validate-schema.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "serve": "node scripts/serve.mjs",
+    "test:browser": "playwright test",
+    "capture": "node scripts/capture-readme.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:release": "node scripts/build-release.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

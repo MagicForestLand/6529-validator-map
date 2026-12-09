@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6529 Validator Map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../src/validator-map.css">
+  <style>html,body{margin:0;background:#070a09}body{max-width:1500px;margin:auto}</style>
+</head>
+<body>
+  <main id="map"></main>
+  <script type="module">
+    import { createValidatorMap } from '../../src/validator-map.js';
+    const data = await fetch('../../fixtures/network-map.example.json').then(response => response.json());
+    createValidatorMap(document.querySelector('#map'), { data, maxAgeMs: Infinity });
+  </script>
+</body>
+</html>
