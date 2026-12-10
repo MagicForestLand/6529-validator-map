@@ -1108,9 +1108,9 @@ def _network_timeline(network, status, appearances, latest_day, current_count,
         raise ValueError('incomplete network timeline')
 
     items = []
-    if days[0] > first_day:
+    for day in range(first_day, days[0]):
         items.append({
-            'day': first_day, 'machines': None, 'known': 0,
+            'day': day, 'machines': None, 'known': 0,
             'countries': [], 'continents': [], 'unknown': 0,
             'historical_unknown': 0, 'home': False, 'coverage': 'none',
             'tdh': None,

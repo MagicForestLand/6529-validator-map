@@ -81,6 +81,30 @@ class ExporterTests(unittest.TestCase):
         self.assertEqual(result['local_validator']['label'], 'Community node')
         self.assertNotIn('accounts', result['country_totals'][0])
 
+    def test_timeline_fills_every_unobserved_day_before_history(self):
+        network = {'first_day': 20793, 'first_day_exact': True, 'members': {
+            'cycle_day': 20796, 'w': 12, 'accounts': [{'machines': [
+                {'weight': 7, 'own': True, 'first_signed_day': 20795,
+                 'report': {'country': 'ES', 'continent': 'EUROPE'}},
+                {'weight': 5, 'first_signed_day': 20795, 'report': {}},
+            ]}]}}
+        status = {'history': [
+            {'day': 20795, 'agreement': {'key_count': 2}},
+            {'day': 20796, 'agreement': {'key_count': 2}},
+        ]}
+
+        result = exporter.map_from_network(
+            network, now=datetime.datetime(
+                2026, 12, 9, tzinfo=datetime.timezone.utc),
+            status=status, validator_label='Community node')
+
+        timeline = result['timeline']['items']
+        self.assertEqual([item['day'] for item in timeline],
+                         [20793, 20794, 20795, 20796])
+        for item in timeline[:2]:
+            self.assertIsNone(item['machines'])
+            self.assertEqual(item['coverage'], 'none')
+
     def test_write_public_is_atomic_and_world_readable(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'public' / 'map.json'
