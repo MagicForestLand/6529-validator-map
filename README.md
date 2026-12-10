@@ -4,7 +4,7 @@
 
 # 6529 Validator Map
 
-[![Version: v0.1.0](https://img.shields.io/badge/version-v0.1.0-61d995.svg)](package.json)
+[![Version: v0.1.1](https://img.shields.io/badge/version-v0.1.1-61d995.svg)](package.json)
 [![CI](https://github.com/MagicForestLand/6529-validator-map/actions/workflows/ci.yml/badge.svg)](https://github.com/MagicForestLand/6529-validator-map/actions/workflows/ci.yml)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
 [![Runtime dependencies: 0](https://img.shields.io/badge/runtime_dependencies-0-61d995.svg)](package.json)
